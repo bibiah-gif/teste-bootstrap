@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fantastic Mr. Fox🦊 – Estilo Artesanal</title>
+
+<style>
+/* -----------------------------------------------------------
+    PALETA DE CORES INSPIRADA NO FILME
+----------------------------------------------------------- */
+:root {
+    --fox-orange: #d96b27;
+    --fox-orange-dark: #a24915;
+    --autumn-yellow: #f2d587;
+    --paper-light: #f3e4c9;
+    --paper-dark: #e0c49a;
+    --text-main: #3d2d1b;
+}
+
+/* Tema DARK inspirado em madeira escura */
+[data-theme="dark"] {
+    --paper-light: #2b241b;
+    --paper-dark: #1d1813;
+    --text-main: #f0e1c5;
+    --fox-orange: #b35422;
+    --fox-orange-dark: #762f10;
+    --autumn-yellow: #bda063;
+}
+
+/* -----------------------------------------------------------
+    BASE E TEXTURAS
+----------------------------------------------------------- */
+body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: var(--paper-light);
+    color: var(--text-main);
+}
+
+.textured {
+    background-image: url("https://i.imgur.com/YP9B4hM.png");
+    background-size: 300px;
+    opacity: 0.06;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+}
+
+/* -----------------------------------------------------------
+    HEADER
+----------------------------------------------------------- */
+header {
+    background: var(--fox-orange);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+header h1 {
+    font-size: 3.5em;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 var(--fox-orange-dark);
+    margin: 0;
+    font-variant: small-caps;
+}
+
+/* -----------------------------------------------------------
+    NAV
+----------------------------------------------------------- */
+nav {
+    background: var(--fox-orange-dark);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    padding: 12px 20px;
+    margin: 6px;
+    background: var(--fox-orange);
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .2s;
+}
+nav a:hover {
+    background: var(--autumn-yellow);
+    color: black;
+}
+
+/* -----------------------------------------------------------
+    SEÇÕES
+----------------------------------------------------------- */
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+    position: relative;
+}
+
+section#sobre {
+    text-align: left; /* ⭐ TEXTO ALINHADO À ESQUERDA */
+}
+
+h2 {
+    font-size: 2.2em;
+    border-left: 8px solid var(--fox-orange);
+    padding-left: 12px;
+    font-variant: small-caps;
+}
+
+/* -----------------------------------------------------------
+    CARROSSEL
+----------------------------------------------------------- */
+.carousel {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper-dark);
+    border: 6px dashed var(--fox-orange-dark);
+    border-radius: 15px;
+}
+
+.carousel img {
+    width: 100%;
+    display: none;
+}
+.carousel img.active { display: block; }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--fox-orange);
+    padding: 12px;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid var(--fox-orange-dark);
+}
+.left { left: 10px; }
+.right { right: 10px; }
+
+/* -----------------------------------------------------------
+    CARTÕES
+----------------------------------------------------------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--paper-dark);
+    border: 4px solid var(--fox-orange);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 var(--fox-orange-dark);
+    transition: .2s;
+}
+.card:hover {
+    transform: scale(1.05) rotate(-1deg);
+}
+
+/* -----------------------------------------------------------
+    TEMA
+----------------------------------------------------------- */
+.theme-switcher {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    gap: 10px;
+}
+
+.theme-switcher button {
+    background: var(--fox-orange-dark);
+    border: none;
+    padding: 10px 18px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.theme-switcher button:hover {
+    background: var(--fox-orange);
+}
+
+/* -----------------------------------------------------------
+    RODAPÉ
+----------------------------------------------------------- */
+footer {
+    background: var(--fox-orange-dark);
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+    margin-top: 40px;
+}
+footer a { color: var(--autumn-yellow); }
+footer a:hover { text-decoration: underline; }
+
+/* Responsivo */
+@media (max-width: 700px) {
+    header h1 { font-size: 2.5em; }
+}
+</style>
+</head>
+<body data-theme="auto">
+
+<div class="textured"></div>
+
+<header>
+    <h1>Fantastic Mr. Fox🦊</h1>
+    <p>Um site com estética artesanal inspirada no filme</p>
+</header>
+
+<nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#carrossel">Galeria</a>
+    <a href="#cartoes">Informações</a>
+    <a href="#contato">Contato</a>
+</nav>
+
+<div class="theme-switcher">
+    <button onclick="setTheme('light')">Light</button>
+    <button onclick="setTheme('dark')">Dark</button>
+    <button onclick="setTheme('auto')">Auto</button>
+</div>
+
+<!-- -----------------------------------------------------------
+     SOBRE
+----------------------------------------------------------- -->
+<section id="sobre">
+    <h2>Sobre o Filme</h2>
+    <p>
+        “The Fantastic Mr. Fox” é um filme de stop-motion dirigido por Wes Anderson,
+        inspirado no livro de Roald Dahl. Seu visual artesanal, com paleta de tons quentes
+        e texturas reais, criou uma estética marcante que combina humor, aventura e charme.
+    </p>
+</section>
+
+<!-- -----------------------------------------------------------
+     CARROSSEL
+----------------------------------------------------------- -->
+<section id="carrossel">
+    <h2>Galeria</h2>
+
+    <div class="carousel" id="carousel">
+        <img class="active" src="imagem/fox.jpg">
+        <img src="imagem/fantastic mr. fox.jpg">
+        <img src="imagem/mr.fox.jpg">
+        <img src="imagem/the fantastic mr.fox.jpg">
+        <div class="carousel-btn left" onclick="changeSlide(-1)">❮</div>
+        <div class="carousel-btn right" onclick="changeSlide(1)">❯</div>
+    </div>
+</section>
+
+<!-- -----------------------------------------------------------
+     CARTÕES
+----------------------------------------------------------- -->
+<section id="cartoes">
+    <h2>Personagens</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="imagem/Senhor Raposa.jpg" style="width:100%; border-radius:8px;">
+            <h3>Mr. Fox</h3>
+            <p>Astuto, carismático e sempre pronto para uma aventura.</p>
+        </div>
+
+        <div class="card">
+            <img src="imagem/ash.jpg" style="width:100%; border-radius:8px;">
+            <h3>Ash</h3>
+            <p>Competitivo, excêntrico e determinado a provar seu valor.</p>
+        </div>
+
+        <div class="card">
+            <img src="imagem/kylie.jpg" style="width:100%; border-radius:8px;">
+            <h3>Kylie</h3>
+            <p>Leal, confuso e sempre fiel a Mr. Fox.</p>
+        </div>
+
+    </div>
+
+    <h2 style="margin-top:60px;">Informações do Filme</h2>
+
+    <div class="cards">
+        <div class="card"><h3>Lançamento</h3><p>2009</p></div>
+        <div class="card"><h3>Diretor</h3><p>Wes Anderson</p></div>
+        <div class="card"><h3>Estética</h3><p>Stop-motion artesanal</p></div>
+        <div class="card"><h3>Baseado em</h3><p>Roald Dahl</p></div>
+        <div class="card"><h3>Trilha Sonora</h3><p>Alexandre Desplat</p></div>
+    </div>
+</section>
+
+<!-- -----------------------------------------------------------
+     CONTATO
+----------------------------------------------------------- -->
+<footer id="contato">
+    <h3>Contato</h3>
+    <p>Site criado com inspiração no filme Fantastic Mr. Fox.</p>
+
+    <p><strong>CNPJ:</strong> 12.345.678/0001-99</p>
+
+    <p><a href="tel:+5511999999999">📞 (11) 99999-9999</a></p>
+
+    <p>
+        <a href="https://www.instagram.com/wesandersonfc/">Instagram</a> •
+        <a href="https://twitter.com">Twitter</a> •
+        <a href="https://youtu.be/GuTbeOsDQgQ?si=U6LmCj81m6XXppMQ">YouTube</a>
+    </p>
+
+    <p>© 2025 – Todos os direitos reservados.</p>
+</footer>
+
+<script>
+/* CARROSSEL */
+let slideIndex = 0;
+const slides = document.querySelectorAll("#carousel img");
+
+function showSlide(i) {
+    slides.forEach(s => s.classList.remove("active"));
+    slides[i].classList.add("active");
+}
+
+function changeSlide(n) {
+    slideIndex = (slideIndex + n + slides.length) % slides.length;
+    showSlide(slideIndex);
+}
+
+setInterval(() => changeSlide(1), 4000);
+
+/* TROCA DE TEMA */
+function setTheme(mode) {
+    document.body.setAttribute("data-theme", mode);
+    if (mode === "auto") {
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.body.setAttribute("data-theme", prefersDark ? "dark" : "light");
+    }
+}
+</script>
+
+</body>
+</html>
